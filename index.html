@@ -1,0 +1,221 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Марго, с Днем Рождения!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Montserrat', sans-serif; color: #fff; overflow-x: hidden; background: #0a1628; }
+
+        .hero {
+            position: relative; min-height: 100vh; display: flex; flex-direction: column;
+            align-items: center; justify-content: center; text-align: center; padding: 2rem;
+            background: linear-gradient(180deg, rgba(10,22,40,0.4) 0%, rgba(13,71,161,0.25) 40%, rgba(0,96,100,0.35) 100%),
+                url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?ixlib=rb-4.0.3&auto=format&fit=crop&w=2073&q=80');
+            background-size: cover; background-position: center; background-attachment: fixed;
+        }
+        .hero::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.2); z-index: 1; }
+        .hero-content { position: relative; z-index: 2; max-width: 800px; }
+
+        .confetti { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3; overflow: hidden; }
+        .confetti-piece { position: absolute; width: 10px; height: 10px; background: #ffd700; animation: fall linear infinite; opacity: 0.8; border-radius: 2px; }
+        .confetti-piece:nth-child(odd) { background: #ff6b9d; }
+        .confetti-piece:nth-child(3n) { background: #4ecdc4; }
+        .confetti-piece:nth-child(4n) { background: #ffe66d; }
+        .confetti-piece:nth-child(5n) { background: #a8e6cf; }
+        @keyframes fall { 0% { transform: translateY(-100px) rotate(0deg); opacity: 1; } 100% { transform: translateY(100vh) rotate(720deg); opacity: 0; } }
+        .confetti-piece:nth-child(1) { left: 5%; animation-duration: 6s; animation-delay: 0s; }
+        .confetti-piece:nth-child(2) { left: 15%; animation-duration: 7.5s; animation-delay: 0.5s; }
+        .confetti-piece:nth-child(3) { left: 25%; animation-duration: 5.5s; animation-delay: 1.2s; }
+        .confetti-piece:nth-child(4) { left: 35%; animation-duration: 8s; animation-delay: 0.3s; }
+        .confetti-piece:nth-child(5) { left: 45%; animation-duration: 6.5s; animation-delay: 1.8s; }
+        .confetti-piece:nth-child(6) { left: 55%; animation-duration: 7s; animation-delay: 0.8s; }
+        .confetti-piece:nth-child(7) { left: 65%; animation-duration: 5s; animation-delay: 2.5s; }
+        .confetti-piece:nth-child(8) { left: 75%; animation-duration: 8.5s; animation-delay: 1.5s; }
+        .confetti-piece:nth-child(9) { left: 85%; animation-duration: 6s; animation-delay: 0.2s; }
+        .confetti-piece:nth-child(10) { left: 95%; animation-duration: 7.2s; animation-delay: 2s; }
+
+        .title { font-family: 'Playfair Display', serif; font-size: clamp(2.2rem, 7vw, 4.5rem); font-weight: 700; margin-bottom: 0.3rem; text-shadow: 2px 2px 20px rgba(0,0,0,0.4); letter-spacing: 2px; }
+        .subtitle { font-family: 'Playfair Display', serif; font-size: clamp(1.1rem, 3.5vw, 1.8rem); font-style: italic; margin-bottom: 1.5rem; opacity: 0.95; text-shadow: 1px 1px 10px rgba(0,0,0,0.3); }
+        .name-highlight { color: #ffd700; font-weight: 700; }
+
+        .age-number {
+            font-family: 'Playfair Display', serif; font-size: clamp(5rem, 18vw, 11rem); font-weight: 700; line-height: 1;
+            margin: 0.5rem 0; background: linear-gradient(135deg, #ffd700, #ff8c00, #ff6b9d, #ffd700); background-size: 300% 300%;
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+            filter: drop-shadow(0 4px 20px rgba(255,215,0,0.4)); animation: gradientShift 4s ease infinite;
+        }
+        @keyframes gradientShift { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+
+        .greeting-text { font-size: clamp(0.95rem, 2.2vw, 1.2rem); line-height: 1.9; max-width: 620px; margin: 0 auto 2rem; opacity: 0.95; text-shadow: 1px 1px 8px rgba(0,0,0,0.5); font-weight: 300; }
+        .greeting-text p { margin-bottom: 1rem; }
+
+        .btn { display: inline-block; padding: 0.9rem 2.2rem; background: rgba(255,255,255,0.12); border: 1.5px solid rgba(255,255,255,0.45); color: #fff; text-decoration: none; border-radius: 50px; font-size: 0.95rem; font-weight: 500; letter-spacing: 1px; transition: all 0.4s ease; backdrop-filter: blur(12px); cursor: pointer; margin: 0.4rem; }
+        .btn:hover { background: rgba(255,255,255,0.25); border-color: #ffd700; transform: translateY(-3px); box-shadow: 0 10px 30px rgba(255,215,0,0.25); }
+        .btn-gold { background: rgba(255,215,0,0.2); border-color: rgba(255,215,0,0.6); }
+        .btn-gold:hover { background: rgba(255,215,0,0.35); box-shadow: 0 10px 30px rgba(255,215,0,0.4); }
+
+        .wave { position: absolute; bottom: -1px; left: 0; width: 100%; height: 120px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%230a1628' fill-opacity='1' d='M0,192L48,197.3C96,203,192,213,288,229.3C384,245,480,267,576,250.7C672,235,768,181,864,181.3C960,181,1056,235,1152,234.7C1248,235,1344,181,1392,154.7L1440,128L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z'%3E%3C/path%3E%3C/svg%3E"); background-size: cover; z-index: 2; }
+
+        .photo-section { background: linear-gradient(180deg, #0a1628 0%, #0d1b2a 100%); padding: 5rem 1.5rem; text-align: center; }
+        .section-title { font-family: 'Playfair Display', serif; font-size: clamp(1.6rem, 4.5vw, 2.4rem); margin-bottom: 2.5rem; color: #ffd700; position: relative; display: inline-block; }
+        .section-title::after { content: ''; position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%); width: 60px; height: 2px; background: linear-gradient(90deg, transparent, #ffd700, transparent); }
+        .photo-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.2rem; max-width: 900px; margin: 0 auto; }
+        .photo-card { position: relative; border-radius: 20px; overflow: hidden; aspect-ratio: 1; box-shadow: 0 12px 40px rgba(0,0,0,0.4); transition: transform 0.5s ease, box-shadow 0.5s ease; cursor: pointer; }
+        .photo-card:hover { transform: scale(1.04) translateY(-5px); box-shadow: 0 20px 50px rgba(0,0,0,0.5); }
+        .photo-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s ease; }
+        .photo-card:hover img { transform: scale(1.12); }
+        .photo-overlay { position: absolute; bottom: 0; left: 0; right: 0; padding: 1.5rem 1rem 1rem; background: linear-gradient(transparent, rgba(0,0,0,0.6)); opacity: 0; transition: opacity 0.4s ease; }
+        .photo-card:hover .photo-overlay { opacity: 1; }
+        .photo-caption { font-size: 0.85rem; font-weight: 500; letter-spacing: 1px; }
+
+        .video-section { background: linear-gradient(180deg, #0d1b2a 0%, #0a1628 100%); padding: 5rem 1.5rem; text-align: center; }
+        .video-container { max-width: 550px; margin: 0 auto; border-radius: 24px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.08); }
+        .video-container video { width: 100%; display: block; border-radius: 24px; }
+
+        .music-section { background: linear-gradient(180deg, #0a1628 0%, #0d1b2a 100%); padding: 5rem 1.5rem; text-align: center; }
+        .music-player { max-width: 480px; margin: 0 auto; background: rgba(255,255,255,0.04); border-radius: 24px; padding: 2.5rem 2rem; backdrop-filter: blur(15px); border: 1px solid rgba(255,255,255,0.08); position: relative; overflow: hidden; }
+        .music-player::before { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle, rgba(255,215,0,0.05) 0%, transparent 70%); animation: rotate 20s linear infinite; }
+        @keyframes rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        .music-content { position: relative; z-index: 1; }
+        .music-icon { font-size: 3.5rem; margin-bottom: 1rem; animation: bounce 2s ease infinite; }
+        @keyframes bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+        .music-info { margin-bottom: 1.5rem; }
+        .music-info h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; margin-bottom: 0.3rem; color: #ffd700; }
+        .music-info p { opacity: 0.6; font-size: 0.9rem; }
+        audio { width: 100%; border-radius: 50px; outline: none; }
+        audio::-webkit-media-controls-panel { background: rgba(255,255,255,0.1); border-radius: 50px; }
+
+        .signature { background: linear-gradient(180deg, #0d1b2a 0%, #0a1628 100%); padding: 5rem 1.5rem; text-align: center; position: relative; }
+        .signature::before { content: '❝'; font-size: 5rem; color: rgba(255,215,0,0.15); position: absolute; top: 1rem; left: 50%; transform: translateX(-50%); font-family: 'Playfair Display', serif; }
+        .signature-text { font-family: 'Playfair Display', serif; font-size: clamp(1.3rem, 3.5vw, 1.9rem); font-style: italic; margin-bottom: 1.5rem; line-height: 1.6; max-width: 600px; margin-left: auto; margin-right: auto; }
+        .signature-name { font-size: 1.1rem; opacity: 0.75; letter-spacing: 3px; text-transform: uppercase; }
+        .heart { color: #ff6b9d; display: inline-block; animation: heartbeat 1.5s ease infinite; }
+        @keyframes heartbeat { 0%,100% { transform: scale(1); } 15% { transform: scale(1.25); } 30% { transform: scale(1); } 45% { transform: scale(1.15); } }
+
+        footer { background: #0a1628; padding: 2rem; text-align: center; font-size: 0.8rem; opacity: 0.4; border-top: 1px solid rgba(255,255,255,0.05); }
+
+        .fade-in { opacity: 0; transform: translateY(35px); animation: fadeInUp 1s ease forwards; }
+        .fade-in-delay-1 { animation-delay: 0.3s; }
+        .fade-in-delay-2 { animation-delay: 0.6s; }
+        .fade-in-delay-3 { animation-delay: 0.9s; }
+        .fade-in-delay-4 { animation-delay: 1.2s; }
+        @keyframes fadeInUp { to { opacity: 1; transform: translateY(0); } }
+
+        .reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s ease; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 600px) {
+            .hero { padding: 1.5rem; }
+            .photo-grid { grid-template-columns: 1fr; gap: 1rem; }
+            .photo-card { aspect-ratio: 4/3; }
+            .btn { display: block; margin: 0.5rem auto; width: 85%; }
+            .music-player { padding: 2rem 1.2rem; }
+            .wave { height: 80px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="confetti">
+        <div class="confetti-piece"></div><div class="confetti-piece"></div><div class="confetti-piece"></div>
+        <div class="confetti-piece"></div><div class="confetti-piece"></div><div class="confetti-piece"></div>
+        <div class="confetti-piece"></div><div class="confetti-piece"></div><div class="confetti-piece"></div>
+        <div class="confetti-piece"></div>
+    </div>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="title fade-in">С Днем Рождения!</h1>
+            <p class="subtitle fade-in fade-in-delay-1">Моя любимая племянница <span class="name-highlight">Марго</span></p>
+            <div class="age-number fade-in fade-in-delay-2">9</div>
+            <div class="greeting-text fade-in fade-in-delay-3">
+                <p>Дорогая моя! Сегодня тебе исполнилось <strong>9 лет</strong> — целых 9 чудесных лет, наполненных радостью, смехом, танцами и волшебством.</p>
+                <p>Ты растешь такой яркой, талантливой и неповторимой. Пусть каждый твой день будет как этот прекрасный морской закат — светлым, теплым и незабываемым.</p>
+                <p>Пусть мечты сбываются, а звезды указывают путь к самым невероятным приключениям! <span class="heart">❤️</span></p>
+            </div>
+            <div class="fade-in fade-in-delay-4">
+                <a href="#photos" class="btn">📸 Наши моменты</a>
+                <a href="#video" class="btn btn-gold">🎬 Видео поздравление</a>
+                <a href="#music" class="btn">🎵 Включить музыку</a>
+            </div>
+        </div>
+        <div class="wave"></div>
+    </section>
+
+    <section class="photo-section" id="photos">
+        <h2 class="section-title reveal">Наши моменты</h2>
+        <div class="photo-grid">
+            <div class="photo-card reveal">
+                <img src="photo1.jpg" alt="Марго танцует">
+                <div class="photo-overlay"><span class="photo-caption">🌟 Танцуй, малышка!</span></div>
+            </div>
+            <div class="photo-card reveal">
+                <img src="photo2.jpg" alt="Марго баскетбол">
+                <div class="photo-overlay"><span class="photo-caption">🏀 Моя чемпионка</span></div>
+            </div>
+            <div class="photo-card reveal">
+                <img src="photo3.jpg" alt="Марго в метро">
+                <div class="photo-overlay"><span class="photo-caption">😊 Самая красивая улыбка</span></div>
+            </div>
+            <div class="photo-card reveal">
+                <img src="photo4.jpg" alt="Марго арт">
+                <div class="photo-overlay"><span class="photo-caption">✨ Супергерой нашего сердца</span></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="video-section" id="video">
+        <h2 class="section-title reveal">Видео поздравление</h2>
+        <div class="video-container reveal">
+            <video controls playsinline loop poster="photo3.jpg">
+                <source src="video.mp4" type="video/mp4">
+            </video>
+        </div>
+    </section>
+
+    <section class="music-section" id="music">
+        <h2 class="section-title reveal">Музыка для тебя</h2>
+        <div class="music-player reveal">
+            <div class="music-content">
+                <div class="music-icon">🎶</div>
+                <div class="music-info">
+                    <h3>Марго — Морковка</h3>
+                    <p>С Днем Рождения!</p>
+                </div>
+                <audio controls loop>
+                    <source src="music.mp3" type="audio/mpeg">
+                </audio>
+            </div>
+        </div>
+    </section>
+
+    <section class="signature">
+        <p class="signature-text reveal">"Пусть море дарит тебе спокойствие,<br>а звезды — исполнение самых смелых желаний"</p>
+        <p class="signature-name reveal">С любовью, твоя тетя <span class="heart">❤️</span></p>
+    </section>
+
+    <footer>Сделано с любовью · 2026</footer>
+
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => { entry.target.classList.add('active'); }, index * 100);
+                }
+            });
+        }, { threshold: 0.15 });
+        revealElements.forEach(el => revealObserver.observe(el));
+    </script>
+
+</body>
+</html>
